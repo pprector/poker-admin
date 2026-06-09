@@ -40,20 +40,6 @@ export namespace AuthApi {
     code: string;
   }
 
-  /** 注册接口参数 */
-  export interface RegisterParams {
-    username: string;
-    password: string;
-    captchaVerification: string;
-  }
-
-  /** 重置密码接口参数 */
-  export interface ResetPasswordParams {
-    password: string;
-    mobile: string;
-    code: string;
-  }
-
   /** 社交快捷登录接口参数 */
   export interface SocialLoginParams {
     type: number;
@@ -130,16 +116,6 @@ export async function sendSmsCode(data: AuthApi.SmsCodeParams) {
 /** 短信验证码登录 */
 export async function smsLogin(data: AuthApi.SmsLoginParams) {
   return requestClient.post('/system/auth/sms-login', data);
-}
-
-/** 注册 */
-export async function register(data: AuthApi.RegisterParams) {
-  return requestClient.post('/system/auth/register', data);
-}
-
-/** 通过短信重置密码 */
-export async function smsResetPassword(data: AuthApi.ResetPasswordParams) {
-  return requestClient.post('/system/auth/reset-password', data);
 }
 
 /** 社交授权的跳转 */

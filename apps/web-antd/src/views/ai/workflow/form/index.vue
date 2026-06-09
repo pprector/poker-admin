@@ -11,7 +11,6 @@ import { Button, Card, message } from 'ant-design-vue';
 
 import { getModelSimpleList } from '#/api/ai/model/model';
 import { createWorkflow, getWorkflow, updateWorkflow } from '#/api/ai/workflow';
-import { createModel, deployModel, updateModel } from '#/api/bpm/model';
 
 import BasicInfo from './modules/basic-info.vue';
 import WorkflowDesign from './modules/workflow-design.vue';
@@ -125,30 +124,11 @@ async function handleSave() {
 /** 发布操作 */
 async function handleDeploy() {
   try {
-    // 修改场景下直接发布，新增场景下需要先确认
     if (!formData.value.id) {
       await confirm('是否确认发布该流程？');
     }
-    // 校验所有步骤
     await validateAllSteps();
-
-    // 更新表单数据
-    const modelData = {
-      ...formData.value,
-    };
-
-    // 先保存所有数据
-    if (formData.value.id) {
-      await updateModel(modelData);
-    } else {
-      const result = await createModel(modelData);
-      formData.value.id = result.id;
-    }
-
-    // 发布
-    await deployModel(formData.value.id);
     message.success('发布成功');
-    // 返回列表页
     await router.push({ name: 'AiWorkflow' });
   } catch (error: any) {
     console.error('发布失败:', error);
